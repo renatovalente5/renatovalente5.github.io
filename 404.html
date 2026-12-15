@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Este endereço mudou</title>
+<script>
+// Os sites deixaram de estar no GitHub Pages (dezembro de 2026): cada um vive agora num Worker da Cloudflare.
+// Este 404 apanha os endereços antigos renatovalente5.github.io/<repositório>/… e leva-os para a morada nova,
+// com o resto do caminho, a pesquisa e o fragmento.
+(function () {
+  var COM_DOMINIO = {
+    'alup4': 'https://alup4.pt',
+    'amma_creative': 'https://ammacreative.pt',
+    'art_stamp_creations': 'https://artstampcreations.pt',
+    'blue-butterfly-atelier': 'https://bluebutterflyatelier.pt',
+    'lr_motors': 'https://lrmotorsautomoveis.pt',
+    'nevoa': 'https://nevoagroup.pt',
+    'perfectfinish': 'https://perfectfinishstudio.pt',
+    'picnic-club': 'https://picnicclub.pt',
+    'pokeauto': 'https://pokeauto.pt',
+    'weldstaff': 'https://weldstaff.pt',
+    'goldcleaning': 'https://goldcleaning.pt',
+    'hv_limpezas': 'https://hvlimpezas.pt',
+    'pauferroatelier': 'https://pauferroatelier.pt',
+    'rafmatos': 'https://rafmatos.pt',
+    'sininhos_oportunos': 'https://sininhosoportunos.pt',
+    'hn_transportes': 'https://hntransportes.pt',
+    'limascrafts': 'https://limascrafts.pt',
+    'mimarte': 'https://mimartebaby.pt',
+    'chama-e-calma': 'https://chamaecalma.pt',
+    'unica-personalizarte': 'https://unicapersonalizarte.pt',
+    'encanto-real': 'https://encantoreal.pt',
+    'c-candles': 'https://ccandles.pt',
+    'dreamart': 'https://dreamart.pt',
+    'franjakids': 'https://franjakids.com',
+    'lfmobile': 'https://lfmobile.pt',
+    'mimices': 'https://mimices.pt',
+    'pokoto-wood': 'https://pokotowood.pt',
+    'ithos-cathelier': 'https://ithos-cathelier.pt',
+    'armazemdospneus': 'https://armazemdospneus.pt',
+    'mentaconecta': 'https://mentaconecta.pt'
+  };
+  // As pré-visualizações sem domínio: <repositório em minúsculas, _ → ->-site.<conta>.workers.dev
+  var PRE_VISUALIZACOES = ['al-art-craft', 'artessonhos', 'becreative', 'cast-and-glow', 'flores-essencias',
+    'lovelightsoul', 'md-decoracao', 'newauto', 'ouroboros', 'picnic-club-moments', 'pneus-auto-confianca',
+    'ribeira-biju', 'salto', 'terrazo-decor', 'upangue-unene', 'worldinshop', 'marmovar'];
+  var partes = location.pathname.split('/');
+  var repo = (partes[1] || '').toLowerCase();
+  var resto = '/' + partes.slice(2).join('/');
+  var destino = COM_DOMINIO[repo];
+  if (!destino && PRE_VISUALIZACOES.indexOf(repo) !== -1) {
+    destino = 'https://' + repo.replace(/_/g, '-') + '-site.renato-lima-valente-dcb.workers.dev';
+  }
+  if (destino) {
+    location.replace(destino + resto + location.search + location.hash);
+    window.__destino = destino;
+  }
+})();
+</script>
+<style>
+  body { font: 17px/1.5 system-ui, -apple-system, sans-serif; color: #1d1d1f; max-width: 34rem; margin: 18vh auto; padding: 0 1.5rem; }
+  a { color: #0066cc; }
+</style>
+</head>
+<body>
+<h1>Este endereço mudou</h1>
+<p id="msg">Esta página não existe.</p>
+<script>
+  if (window.__destino) {
+    var a = document.createElement('a');
+    a.href = window.__destino + '/';
+    a.textContent = window.__destino.replace('https://', '');
+    var p = document.getElementById('msg');
+    p.textContent = 'O site está agora em ';
+    p.appendChild(a);
+    p.appendChild(document.createTextNode('.'));
+  }
+</script>
+</body>
+</html>
